@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+{{THEME_HEAD}}
 <title>关于 RoboDaily · About</title>
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://daily.leanrobo.com/about.html">
@@ -14,7 +15,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f4ef;--ink:#1d1d1f;--ink2:#55565b;--ink3:#8a8b90;--line:#e6e3dc;--acc:#2f5bd3;--acc2:#e8eefc}
+:root{--bg:#f6f4ef;--card:#fff;--ink:#1d1d1f;--ink2:#55565b;--ink3:#8a8b90;--line:#e6e3dc;--acc:#2f5bd3;--acc2:#e8eefc;
+  --th:#f1efe9;--oss-bd:#e8e2c8;--oss-bg:linear-gradient(90deg,#fffbea,#fff);color-scheme:light}
+@media screen{:root[data-theme=dark]{color-scheme:dark;--bg:#0d1117;--card:#161b22;--ink:#e6edf3;--ink2:#9198a1;--ink3:#848d97;--line:#30363d;--acc:#4493f8;--acc2:rgba(56,139,253,.15);
+  --th:#21262d;--oss-bd:rgba(187,128,9,.4);--oss-bg:linear-gradient(90deg,rgba(187,128,9,.15),#161b22)}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Inter","Noto Sans SC",system-ui,sans-serif;text-autospace:normal}
 body.zh [lang=en],body.en [lang=zh]{display:none!important}
@@ -24,27 +28,29 @@ header{padding:40px 0 10px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .logo{font:800 26px/1 "Inter",sans-serif;letter-spacing:-.5px;text-decoration:none;color:var(--ink)}.logo span{color:var(--acc)}
 .tog{display:flex;gap:10px;align-items:center;font-size:14px}.tog>a:not(.star){color:var(--ink2);text-decoration:none}
-.tog button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;font:inherit;cursor:pointer}.tog>a{white-space:nowrap}
+.tog button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 12px;font:inherit;cursor:pointer}.tog #theme{width:32px;height:32px;padding:0}.tog>a{white-space:nowrap}
 h1{font:800 34px/1.2 "Inter","Noto Sans SC",sans-serif;margin:30px 0 6px}
 h2{font:700 20px/1.3 "Inter","Noto Sans SC",sans-serif;margin:34px 0 8px}
 .lead{color:var(--ink2);margin:0}
-.oss{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border:1px solid #e8e2c8;border-radius:12px;padding:14px 18px;margin:22px 0 6px;background:linear-gradient(90deg,#fffbea,#fff)}
+.oss{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border:1px solid var(--oss-bd);border-radius:12px;padding:14px 18px;margin:22px 0 6px;background:var(--oss-bg)}
 .oss p{margin:0;flex:1;min-width:220px}.oss .star{font-size:15px;padding:6px 14px}.oss .star svg{width:18px;height:18px}
-table{border-collapse:collapse;width:100%;background:#fff;border-radius:10px;overflow:hidden;font-size:14.5px;display:block;overflow-x:auto}
-th,td{border-bottom:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}th{background:#f1efe9;font-weight:600;white-space:nowrap}
+table{border-collapse:collapse;width:100%;background:var(--card);border-radius:10px;overflow:hidden;font-size:14.5px;display:block;overflow-x:auto}
+th,td{border-bottom:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}th{background:var(--th);font-weight:600;white-space:nowrap}
 td:first-child{white-space:nowrap}td.pt{white-space:nowrap;font-weight:700;color:var(--acc);font-variant-numeric:tabular-nums}
 ul{padding-left:22px}li{margin:4px 0}
 code{background:var(--acc2);padding:0 5px;border-radius:4px;font-size:.92em}
 footer{color:var(--ink3);font-size:13px;margin-top:40px;padding-top:16px;border-top:1px solid var(--line)}
 {{STAR_CSS}}
-@media(max-width:640px){h1{font-size:27px}.tog .star>span{display:none}}
+{{THEME_CSS}}
+@media(max-width:640px){h1{font-size:27px}.tog .star>span{display:none}
+  .top{gap:8px;flex-wrap:wrap;row-gap:10px}.logo{font-size:22px}.tog{gap:6px;font-size:13px}.tog button{padding:4px 10px}.tog #theme{width:30px;height:30px;padding:0}}
 </style>
 </head>
 <body class="zh">
 <div class="wrap">
 <header><div class="top">
   <a class="logo" href="/">Robo<span>Daily</span></a>
-  <div class="tog"><a href="/"><span lang="zh">← 今日精选</span><span lang="en">← Today's picks</span></a>{{STAR}}<button id="lang" type="button">EN</button></div>
+  <div class="tog"><a href="/"><span lang="zh">← 今日精选</span><span lang="en">← Today's picks</span></a>{{STAR}}<button id="lang" type="button">EN</button>{{THEME_BTN}}</div>
 </div></header>
 
 <div lang="zh">
@@ -148,6 +154,7 @@ footer{color:var(--ink3);font-size:13px;margin-top:40px;padding-top:16px;border-
 function set(x){b.className=x;document.getElementById('lang').textContent=x==='zh'?'EN':'中文';document.documentElement.lang=x==='zh'?'zh-CN':'en';localStorage.setItem(k,x)}
 set(l);document.getElementById('lang').onclick=function(){set(b.className==='zh'?'en':'zh')};})();
 </script>
+{{THEME_JS}}
 {{STAR_JS}}
 </body>
 </html>

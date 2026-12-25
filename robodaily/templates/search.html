@@ -3,13 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+{{THEME_HEAD}}
 <title>RoboDaily · 搜索往期 · Search</title>
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://daily.leanrobo.com/search.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f4ef;--card:#fff;--ink:#1d1d1f;--ink2:#55565b;--ink3:#8a8b90;--line:#e6e3dc;--acc:#2f5bd3;--acc2:#e8eefc}
+:root{--bg:#f6f4ef;--card:#fff;--ink:#1d1d1f;--ink2:#55565b;--ink3:#8a8b90;--line:#e6e3dc;--acc:#2f5bd3;--acc2:#e8eefc;--acc-solid:#2f5bd3;--mark:#fff2b3;color-scheme:light}
+@media screen{:root[data-theme=dark]{color-scheme:dark;--bg:#0d1117;--card:#161b22;--ink:#e6edf3;--ink2:#9198a1;--ink3:#848d97;--line:#30363d;--acc:#4493f8;--acc2:rgba(56,139,253,.15);--acc-solid:#1f6feb;--mark:rgba(187,128,9,.4)}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Inter","Noto Sans SC",system-ui,sans-serif}
 a{color:inherit}
@@ -22,14 +24,15 @@ header{padding:40px 0 10px}
 .tog{display:flex;gap:12px;align-items:center;font-size:14px}
 .tog>a:not(.star){color:var(--ink2);text-decoration:none}.tog>a:not(.star):hover{color:var(--acc)}
 {{STAR_CSS}}
-.tog button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;font:inherit;cursor:pointer}.tog>a{white-space:nowrap}
+{{THEME_CSS}}
+.tog button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 12px;font:inherit;cursor:pointer}.tog #theme{width:32px;height:32px;padding:0}.tog>a{white-space:nowrap}
 h1{font:800 34px/1.15 "Inter","Noto Sans SC",sans-serif;letter-spacing:-.5px;margin:26px 0 6px}
 .sub{color:var(--ink2);margin:0 0 16px}
-#q{width:100%;font:inherit;font-size:17px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:#fff;outline:none}
+#q{width:100%;font:inherit;font-size:17px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);outline:none}
 #q:focus{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc2)}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 6px}
-.tags button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 11px;font-size:13px;font-family:inherit;color:var(--ink2);cursor:pointer}
-.tags button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.tags button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:3px 11px;font-size:13px;font-family:inherit;color:var(--ink2);cursor:pointer}
+.tags button.on{background:var(--acc-solid);border-color:var(--acc-solid);color:#fff}
 .count{font-size:13px;color:var(--ink3);margin:8px 0}
 .r{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
 .r h3{margin:0;font-size:16px;line-height:1.4}.r h3 a{text-decoration:none}.r h3 a:hover{color:var(--acc)}
@@ -37,15 +40,16 @@ h1{font:800 34px/1.15 "Inter","Noto Sans SC",sans-serif;letter-spacing:-.5px;mar
 .why{font-size:14px;color:var(--ink2);margin:0}
 .r .sim{border:0;background:none;color:var(--acc);font-size:13px;font-family:inherit;padding:0;margin-top:6px;cursor:pointer}
 .r ul{margin:6px 0 0;padding-left:18px;font-size:13.5px}.r li{margin:2px 0}.r li small{color:var(--ink3)}
-mark{background:#fff2b3;color:inherit;border-radius:2px}
-@media(max-width:640px){.tog .star>span{display:none}}</style>
+mark{background:var(--mark);color:inherit;border-radius:2px}
+@media(max-width:640px){.tog .star>span{display:none}
+  .top{gap:8px;flex-wrap:wrap;row-gap:10px}.logo{font-size:22px}.tog{gap:6px;font-size:13px}.tog button{padding:4px 10px}.tog #theme{width:30px;height:30px;padding:0}}</style>
 </head>
 <body class="zh">
 <div class="wrap">
 <header>
   <div class="top">
     <a class="logo" href="/">Robo<span>Daily</span></a>
-    <div class="tog"><a href="/"><span lang="zh">最新一期</span><span lang="en">Latest</span></a><a href="/about.html"><span lang="zh">关于</span><span lang="en">About</span></a>{{STAR}}<button id="lang" type="button">EN</button></div>
+    <div class="tog"><a href="/"><span lang="zh">最新一期</span><span lang="en">Latest</span></a><a href="/about.html"><span lang="zh">关于</span><span lang="en">About</span></a>{{STAR}}<button id="lang" type="button">EN</button>{{THEME_BTN}}</div>
   </div>
   <h1><span lang="zh">搜索往期</span><span lang="en">Search past issues</span></h1>
   <p class="sub"><span lang="zh">在所有入选过的论文里按标题、要点、单位和方向查找；每篇都可以展开"相似论文"（按标题和摘要的语义相似度预先算好）。</span>
@@ -92,6 +96,7 @@ set(l);document.getElementById('lang').onclick=function(){set(b.className==='zh'
   draw();
 })();
 </script>
+{{THEME_JS}}
 {{STAR_JS}}
 </body>
 </html>

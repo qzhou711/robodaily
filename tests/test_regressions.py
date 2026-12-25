@@ -141,5 +141,16 @@ class PageTest(unittest.TestCase):
             self.assertIn(a, page)
 
 
+class ThemeTest(unittest.TestCase):
+    def test_templates_get_dark_mode(self):
+        parts = {**pipeline.THEME_PARTS, "{{STAR}}": "", "{{STAR_CSS}}": "", "{{STAR_JS}}": ""}
+        for name in ("daily.html", "search.html", "about.html"):
+            page = pipeline._fill((pipeline.ROOT / "robodaily" / "templates" / name).read_text(), parts)
+            self.assertNotIn("{{THEME", page, name)
+            self.assertIn('id="theme"', page, name)
+            self.assertIn(":root[data-theme=dark]", page, name)
+            self.assertLess(page.index("rd_theme"), page.index("<body"), name)   # theme is set before the page paints
+
+
 if __name__ == "__main__":
     unittest.main()

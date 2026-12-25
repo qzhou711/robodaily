@@ -22,8 +22,11 @@ nav.arch{margin:18px 0 0;padding:12px 14px 10px;background:#fff;border:1px solid
 .as a b{display:block;font:700 16px/1.15 Inter,system-ui,sans-serif}
 .as a i{display:block;font-style:normal;font-size:10.5px;color:var(--ink3,#8a8b90);margin-top:1px}
 .as a:hover{background:var(--acc2,#e8eefc)}
-.as a.cur{background:var(--acc,#2f5bd3);color:#fff;box-shadow:0 3px 10px rgba(47,91,211,.3)}
-.as a.cur i{color:rgba(255,255,255,.85)}`;
+.as a.cur{background:var(--acc-solid,var(--acc,#2f5bd3));color:#fff;box-shadow:0 3px 10px rgba(47,91,211,.3)}
+.as a.cur i{color:rgba(255,255,255,.85)}
+@media screen{[data-theme=dark] nav.arch{background:var(--card,#161b22)}
+[data-theme=dark] .aw a{background:rgba(219,109,40,.15);color:#f0883e}
+[data-theme=dark] .aw a.cur{background:#bd561d;color:#fff}}`;
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   const WD = { zh: ['周日', '周一', '周二', '周三', '周四', '周五', '周六'], en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] };

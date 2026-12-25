@@ -397,6 +397,33 @@ fetch('https://api.github.com/repos/__REPO__').then(r=>r.ok?r.json():null).then(
 localStorage.setItem('rd_stars',JSON.stringify({t:Date.now(),n:j.stargazers_count}));show(j.stargazers_count)}}).catch(()=>{})})</script>"""
 
 
+# 深色模式：默认跟随系统，点按钮切换后记在 localStorage（rd_theme）。主题写在 <html data-theme> 上：
+# body 的 class 留给语言切换用。这段放在 <head> 里先执行，深色用户不会先看到一闪的白页；没有脚本时是浅色。
+THEME_HEAD = ("<script>(function(){var t;try{t=localStorage.getItem('rd_theme')}catch(e){}"
+              "if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';"
+              "document.documentElement.dataset.theme=t})()</script>")
+THEME_BTN = ('<button id="theme" type="button" aria-pressed="false" aria-label="Dark mode" title="深色模式 / Dark mode">'
+             '<svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
+             'stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>'
+             '<svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
+             'aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2'
+             'M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>')
+# 浅色时显示月亮（点了变深色），深色时显示太阳。Star 按钮的深色样式用 :where()，不压过日报页玻璃按钮的规则；只用于屏幕，打印是浅色
+THEME_CSS = ("#theme{display:inline-flex;align-items:center;justify-content:center;color:var(--ink)}"
+             "#theme svg{width:16px;height:16px;display:block}#theme .sun,[data-theme=dark] #theme .moon{display:none}"
+             "[data-theme=dark] #theme .sun{display:block}"
+             "@media screen{:where([data-theme=dark]) .star{background:#21262d;border-color:#30363d;color:#e6edf3!important}"
+             ":where([data-theme=dark]) .star:hover{border-color:#bb8009;background:#2d2615}"
+             ":where([data-theme=dark]) .star b{border-left-color:#30363d;color:#9198a1}}")
+THEME_JS = """<script>(function(){var r=document.documentElement,b=document.getElementById('theme');if(!b)return;
+function sync(){b.setAttribute('aria-pressed',r.dataset.theme==='dark'?'true':'false')}
+function saved(){try{return localStorage.getItem('rd_theme')}catch(e){return null}}
+sync();b.onclick=function(){r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('rd_theme',r.dataset.theme)}catch(e){}sync()};
+var m=matchMedia('(prefers-color-scheme: dark)'),f=function(e){if(!saved()){r.dataset.theme=e.matches?'dark':'light';sync()}};
+if(m.addEventListener)m.addEventListener('change',f);else if(m.addListener)m.addListener(f);})()</script>"""
+THEME_PARTS = {"{{THEME_HEAD}}": THEME_HEAD, "{{THEME_BTN}}": THEME_BTN, "{{THEME_CSS}}": THEME_CSS, "{{THEME_JS}}": THEME_JS}
+
+
 def _stars() -> int | None:
     try:
         r = requests.get(f"https://api.github.com/repos/{REPO}", headers=UA, timeout=10)
@@ -535,7 +562,7 @@ def render(day: str, rows: list[dict], more: list[dict], stats: dict, week: str 
                .replace("{{STATS_ZH}}", sz).replace("{{STATS_EN}}", se).replace("{{TOPICS}}", topics)
                .replace("{{CARDS}}", "\n".join(cards)).replace("{{MORE}}", more_html)
                .replace("{{ARCHIVE}}", _archive(key)))
-    star = _star_parts()
+    star = {**_star_parts(), **THEME_PARTS}
     page = _fill(page, star)
     (outdir / "index.html").write_text(page)
     (SITE / "about.html").write_text(_fill((ROOT / "robodaily" / "templates" / "about.html").read_text(), star))
